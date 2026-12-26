@@ -1,0 +1,22 @@
+{
+  "name": "finish-window",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "A small offline field guide for finding the right video frame across clocks.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test clock.test.mjs",
+    "smoke": "node smoke.mjs"
+  },
+  "devDependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/core": "6.2.4",
+    "@knolo/mcp": "0.2.4",
+    "@knolo/tools": "0.2.2"
+  }
+}
