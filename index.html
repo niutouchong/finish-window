@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Finish Window · A frame timing lab</title>
+<style>
+:root{color-scheme:light;--paper:#f4f4f0;--navy:#182a42;--mute:#58687b;--line:#d5d9dd;--a:#066f79;--b:#b14c1f;--white:#fff;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{color:inherit;font:inherit;accent-color:var(--a)}button,select{cursor:pointer}button{background:transparent;border:0}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b46527;outline-offset:4px}main{width:min(1160px,93vw);margin:auto;padding-bottom:2rem}header,.row,.brand,.tools,.key,.chooser,.mark,.clock{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}header{justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}.brand{font-weight:770;letter-spacing:-.035em;font-size:1.32rem}.label,.key,.micro,.verdict,.step{font:600 .73rem/1.45 var(--mono);letter-spacing:.095em;text-transform:uppercase}.label,.key,.micro,.step{color:var(--mute)}.intro{padding:30px 0 24px}.intro h1{font:normal clamp(2.2rem,5vw,4.25rem)/1.08 Georgia,serif;letter-spacing:-.055em;margin:0 0 .65rem}.intro p{color:var(--mute);font-size:1.06rem;margin:0;max-width:77ch}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden}.chooser{padding:16px 22px;border-bottom:1px solid var(--line);justify-content:space-between}.chooser select{font-size:1.04rem;max-width:100%;padding:.42rem 2rem .42rem .4rem;font-weight:650;background:#fff;border:1px solid var(--line);border-radius:6px}#reset{color:var(--a);text-decoration:underline;text-underline-offset:4px;font-size:.9rem}#reset:hover{color:var(--b)}.grid{display:grid;grid-template-columns:minmax(0,1fr) 335px}.plot{padding:25px 28px 18px;min-width:0}.key{justify-content:space-between;font-size:.68rem;letter-spacing:.065em}.key span{display:flex;align-items:center;gap:7px}.key i{width:12px;height:12px;border:2px solid var(--navy);background:white;border-radius:50%}.key span+span i{background:var(--navy)}#chart{width:100%;display:block;margin:5px 0 0}.windows{display:flex;flex-wrap:wrap;gap:9px 28px;font:600 .92rem/1.5 var(--mono);overflow-wrap:anywhere}.fine{font-size:.87rem;color:var(--mute);margin:.75rem 0 .1rem}.a{color:var(--a)}.b{color:var(--b)}.controls{border-left:1px solid var(--line);padding:25px;background:#fbfcfa}.clock{background:#e7ebed;padding:4px;border-radius:8px;flex-wrap:nowrap;gap:0;margin:8px 0 20px}.clock button{flex:1;padding:9px 5px;border-radius:5px;font-size:.88rem;font-weight:650}.clock button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #19314b25}.bounds{display:flex;justify-content:space-between;align-items:baseline}.bounds output{font:650 1.08rem/1 var(--mono)}input[type=range]{display:block;width:100%;margin:13px 0}.verdict{margin-top:22px;padding-top:17px;border-top:1px solid var(--line)}#headline{font:normal 1.85rem/1.05 Georgia,serif;letter-spacing:-.04em;margin:.65rem 0}#detail{margin:.6rem 0 0;font-size:.95rem}#fixed{margin:.3rem 0 0;font-size:.92rem}.pair{margin:17px 0;display:grid;grid-template-columns:1fr 1fr;gap:17px}.card{padding:20px 23px}.card h2{font-size:1.11rem;margin:4px 0 9px}.card p{margin:7px 0;font-size:.95rem}.card .quiet{font-size:.84rem;color:var(--mute)}summary{cursor:pointer;font-weight:600;color:var(--a);padding:6px 0;font-size:.91rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 var(--mono);color:#213b4a;background:#eef3f3;padding:14px;border-radius:5px;max-height:300px;overflow-y:auto}.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:9px;font-size:.82rem;color:var(--mute)}[hidden]{display:none!important}
+@media(max-width:870px){.grid{grid-template-columns:auto}.controls{border-top:1px solid var(--line);border-left:none;display:grid;grid-template-columns:1fr 1fr;gap:24px}.verdict{margin:0;padding:0;border:none}.pair{grid-template-columns:auto}.chooser{padding:14px}.plot{padding:18px 14px}.clock{margin-bottom:13px}}
+@media(max-width:560px){main{width:93%}.intro{padding:20px 0}.intro p{font-size:.96rem}.controls{display:block;padding:17px}.verdict{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.chooser .row{display:grid;width:100%;gap:5px}.chooser select{font-size:.9rem;width:100%;padding-right:2px}.chooser{gap:8px}.card{padding:16px}.pair{margin:12px 0;gap:12px}.key,.micro{font-size:.61rem;letter-spacing:.02em}.key{gap:4px}.key i{width:9px;height:9px}.windows{font-size:.78rem;gap:4px 10px}.brand{font-size:1.05rem}header{padding:13px 0}.intro h1{font-size:2.4rem}#chart{margin:0}}
+</style>
+<main>
+<header><div class="brand"><svg width="48" height="29" viewBox="0 0 48 29" aria-hidden="true"><path d="M6 8H29M19 21H42" stroke="#192c44" stroke-width="3"/><g stroke-width="2.6"><g stroke="#066f79"><circle cx="6" cy="8" r="4" fill="#fff"/><circle cx="29" cy="8" r="4" fill="#066f79"/></g><g stroke="#b14c1f"><circle cx="19" cy="21" r="4" fill="#fff"/><circle cx="42" cy="21" r="4" fill="#b14c1f"/></g></g></svg>Finish Window</div><span class="micro">Knolo · Timing lab</span></header>
+<section class="intro"><h1>Who crossed first?</h1><p>Two clips can show the same timestamps and support different conclusions. Switch between a shared clock and two independent clocks to see why.</p></section>
+<section class="panel">
+ <div class="chooser"><div class="row"><label class="label" for="case">Example</label><select id="case"></select></div><button id="reset">Reset example</button></div>
+ <div class="grid">
+ <section class="plot">
+  <div class="key"><span><i></i>Last short of line</span><span><i></i>First at or beyond</span></div>
+  <svg role="img" aria-label="Possible crossing windows" id="chart" viewBox="0 0 700 253"></svg>
+  <div id="intervals" class="windows"></div>
+  <p id="caption" class="fine"></p>
+ </section>
+ <section class="controls">
+  <div><div class="label">Capture clocks</div>
+   <div id="interactive">
+    <div class="clock" role="group" aria-label="Clock relationship"><button id="linked">Shared</button><button id="separate">Independent</button></div>
+    <div class="bounds"><label class="label" for="error">Offset bound</label><output id="readout" for="error"></output></div>
+    <input id="error" type="range" min="0" max="8000" step="250" value="3000">
+    <p id="budget" class="fine"></p>
+   </div>
+   <div id="fixed" hidden></div>
+  </div>
+  <div class="verdictbox" aria-live="polite"><div id="answer" class="verdict"></div><h2 id="headline"></h2><p id="detail"></p></div>
+ </section>
+ </div>
+</section>
+<div class="pair">
+<section class="panel card"><div class="step">01 / Evidence</div><h2 id="question"></h2><p id="advice"></p><details><summary>Inspect input and exact answer</summary><pre id="raw"></pre></details></section>
+<section class="panel card"><div class="step">02 / Knowledge image</div><h2 id="rule"></h2><p class="quiet" id="query"></p><details><summary>Read the card and receipt output</summary><p id="card"></p><pre id="output"></pre></details><p class="quiet">This is a saved local query. The receipt checks what was read. Only a reviewer can validate the observations.</p></section>
+</div>
+<div class="foot"><span>Synthetic data · Offline · Apache-2.0</span><span>Labels assume one continuous forward crossing.</span></div>
+</main>
+<script>
+'use strict';
+// BEGIN embedded judge
+/* SPDX-License-Identifier: Apache-2.0
+ * A timestamp is [numerator, positive denominator] in microseconds.
+ * Clock uncertainty is a single latent shift per clock ID.
+ */
+const ensure = (ok, code) => { if (!ok) throw new TypeError(code); };
+function integer(x, code) {
+  ensure(typeof x === 'string' && /^-?(0|[1-9][0-9]{0,38})$/.test(x), code);
+  return BigInt(x);
+}
+function rational([n, d]) {
+  let a = n < 0n ? -n : n, b = d;
+  while (b) [a, b] = [b, a % b];
+  return a === d ? String(n / d) : String(n / a) + '/' + String(d / a);
+}
+const within = ([x, p], [y, q]) => x * q <= y * p;
+const shift = ([n, d], delta) => [n + d * delta, d];
+
+function readClock(c) {
+  ensure(c && typeof c === 'object' && !Array.isArray(c), 'CLOCK');
+  const num = integer(c.num, 'NUM'), den = integer(c.den, 'DEN');
+  ensure(num > 0n && den > 0n, 'TIMEBASE');
+  const origin = integer(c.origin, 'ORIGIN');
+  const anchor = integer(c.anchorUs, 'ANCHOR');
+  const error = integer(c.errorUs, 'BOUND');
+  ensure(error >= 0n, 'BOUND');
+  return { project: t => [anchor * den + (t - origin) * num * 1000000n, den], error };
+}
+function readTrack(track, clocks) {
+  ensure(track && typeof track.clock === 'string' && /^[a-zA-Z][a-zA-Z0-9_-]{0,30}$/.test(track.clock), 'CLOCK_ID');
+  ensure(Object.hasOwn(clocks, track.clock), 'MISSING_CLOCK');
+  const clock = readClock(clocks[track.clock]);
+  ensure(Array.isArray(track.frames) && track.frames.length >= 2 && track.frames.length <= 100000, 'FRAMES');
+  let last, lo, hi;
+  for (const f of track.frames) {
+    ensure(Array.isArray(f) && f.length === 2, 'SAMPLE');
+    const tick = integer(f[0], 'TICK');
+    ensure(last === undefined || tick > last, 'ORDER');
+    last = tick;
+    ensure(f[1] === 0 || f[1] === 1, 'LABEL');
+    ensure(!(hi !== undefined && f[1] === 0), 'REVERSAL');
+    if (f[1] === 0) lo = tick;
+    else if (hi === undefined) hi = tick;
+  }
+  ensure(lo !== undefined && hi !== undefined, 'BRACKET');
+  return { id: track.clock, error: clock.error, lo: clock.project(lo), hi: clock.project(hi) };
+}
+const windowOf = (track, same) => {
+  const budget = same ? 0n : track.error;
+  return [shift(track.lo,-budget), shift(track.hi,budget)];
+};
+function judge(doc) {
+  try {
+    ensure(doc && typeof doc.clocks === 'object' && doc.clocks && !Array.isArray(doc.clocks), 'CLOCKS');
+    const a = readTrack(doc.A, doc.clocks), b = readTrack(doc.B, doc.clocks);
+    const same = a.id === b.id;
+    const A = windowOf(a, same), B = windowOf(b, same);
+    // The lower endpoint is open. Equality here still proves strict order.
+    const result = within(A[1], B[0]) ? 'A_FIRST' : within(B[1], A[0]) ? 'B_FIRST' : 'UNRESOLVED';
+    return { result, scale: same ? 'common-shift-removed' : 'bounded-global', units:'us', ends:'(]', A:A.map(rational), B:B.map(rational) };
+  } catch (e) {
+    if (!(e instanceof TypeError)) throw e;
+    return { result:'INVALID', reason:e.message };
+  }
+}
+// END embedded judge
+const examples = [{"name":"One oscillator","note":"A common offset of up to 3000 µs cancels. Two windows touch but share no possible crossing instant.","want":"A_FIRST","input":{"clocks":{"deck":{"num":"1","den":"1000","origin":"0","anchorUs":"0","errorUs":"3000"}},"A":{"clock":"deck","frames":[["0",0],["8",0],["16",1],["24",1]]},"B":{"clock":"deck","frames":[["16",0],["24",1]]}}},{"name":"Two oscillators","note":"Exactly the same frame labels. Independent offsets allow either order. A tie is also possible.","want":"UNRESOLVED","input":{"clocks":{"east":{"num":"1","den":"1000","origin":"0","anchorUs":"0","errorUs":"3000"},"west":{"num":"1","den":"1000","origin":"0","anchorUs":"0","errorUs":"3000"}},"A":{"clock":"east","frames":[["0",0],["8",0],["16",1],["24",1]]},"B":{"clock":"west","frames":[["16",0],["24",1]]}}},{"name":"One lost frame","note":"No record of A at tick 16. A later first positive observation only widens its window.","want":"UNRESOLVED","input":{"clocks":{"deck":{"num":"1","den":"1000","origin":"0","anchorUs":"0","errorUs":"3000"}},"A":{"clock":"deck","frames":[["0",0],["8",0],["24",1]]},"B":{"clock":"deck","frames":[["16",0],["24",1]]}}},{"name":"A misleading first sighting","note":"A is first seen past at 16 ms and B at 20 ms. B could have crossed at 5 ms.","want":"UNRESOLVED","input":{"clocks":{"deck":{"num":"1","den":"1000","origin":"0","anchorUs":"0","errorUs":"0"}},"A":{"clock":"deck","frames":[["8",0],["16",1]]},"B":{"clock":"deck","frames":[["4",0],["20",1]]}}},{"name":"Two time bases","note":"B at 90 kHz leads A measured in microseconds. The counter has passed the safe-integer limit of a JS Number.","want":"B_FIRST","input":{"clocks":{"cam":{"num":"1","den":"90000","origin":"9007199254740992","anchorUs":"0","errorUs":"1"},"sensor":{"num":"1","den":"1000000","origin":"0","anchorUs":"0","errorUs":"1"}},"A":{"clock":"sensor","frames":[["25",0],["80",1]]},"B":{"clock":"cam","frames":[["9007199254740993",0],["9007199254740994",1]]}}},{"name":"Reversed label","note":"A changes from past the line to short again. Check for a cut, reversal or bad annotation.","want":"INVALID","input":{"clocks":{"deck":{"num":"1","den":"1000","origin":"0","anchorUs":"0","errorUs":"0"}},"A":{"clock":"deck","frames":[["8",0],["16",1],["20",0]]},"B":{"clock":"deck","frames":[["16",0],["24",1]]}}},{"name":"Rounding hides overlap","note":"A ends at 100/9 µs, slightly after the open lower edge of B at 11 µs. Rounding both to 11 would award A incorrectly.","want":"UNRESOLVED","input":{"clocks":{"cam":{"num":"1","den":"90000","origin":"0","anchorUs":"0","errorUs":"0"},"sensor":{"num":"1","den":"1000000","origin":"0","anchorUs":"0","errorUs":"0"}},"A":{"clock":"cam","frames":[["0",0],["1",1]]},"B":{"clock":"sensor","frames":[["11",0],["20",1]]}}}];
+const rules = {"bracket":"# Bracket a one-way crossing from sparse observations\n\nUse only samples from one continuous, ordered segment. In this model 0 means the marker is visibly short of the line and 1 means it is on or beyond it. The target crosses once and cannot go back. Find the last zero and the first one. The crossing is in (last zero, first one]. It can be at the first positive observation but cannot be at the last negative one. A missing frame gives a wider interval. Never invent its contents, fit constant speed, or call the first positive timestamp an exact crossing. A pair of brackets that overlap cannot by itself prove a tie. Report UNRESOLVED and request the frame that narrows the overlap.","offset":"# Offset cancellation for one shared capture clock\n\nIn a single capture session both tracks may use the same clock ID. One unknown but constant offset shifts both crossings equally. When comparing the two, cancel that common term once. Do not subtract a separate copy of the error budget on each side. Sharing the nominal frame rate, model of camera, or a displayed wall time does not establish a shared clock. If independence is a safe conservative assumption, use two clock IDs and carry both uncertainty bounds. If no bound or common time origin is known, request calibration instead of fabricating a small error. A clock jump or drift outside the bound violates the model.","calibration":"# Clock calibration with independent bounded errors\n\nA clock declares a positive rational number of seconds per tick, a known origin tick, an anchor time in integer microseconds and a nonnegative offset bound. Its nominal microsecond value at tick p is anchorUs + (p - origin) * num * 1000000 / den. The true clock differs by one constant shift in the closed interval from minus errorUs to plus errorUs. For different clock IDs, expand each open lower bound down by its own error and each closed upper bound up by its own error. If the upper edge for A is at or before the open lower edge for B, A must cross first. Reverse the test for B. In all other valid cases return UNRESOLVED. Keep exact rational values through the decision. Round only for a separate display.","timebase":"# Presentation timestamps and variable spacing\n\nRequire frame observations in strictly increasing presentation time within each track. A frame index multiplied by the mean frame duration loses gaps and irregular spacing. Arrival order and decoder timestamps are different concepts. Confirm the units of the source. For a 90 kHz timeline use num=1 and den=90000. For an integer microsecond timeline use num=1 and den=1000000. Subtract the integer tick origin before converting units. Keep ticks as decimal strings to preserve long-running counters. Reject duplicates or reversals until the source supplies an unambiguous order and segment.","admission":"# Admission before ranking two competitors\n\nCheck that the marker rule, line, direction, race and time segment match. Use one agreed instant per observation. Do not feed an exposure interval or a rolling-shutter average to an instant-only checker. Reject an unknown clock, missing anchor, missing bound, one-sided trace, contradictory 1 then 0, nonbinary observation, duplicate tick or reset. Missing evidence is INVALID. Well-formed evidence consistent with more than one outcome is UNRESOLVED. Stop at that distinction. Request a bracketing frame, an uninterrupted segment or a measured calibration as appropriate. An integrity receipt binds the guide that was read. It cannot validate a sensor, a person's annotation or the monotonicity assumption."};
+const report = {"offset":{"query":"offset cancellation","objectId":"sha256-5deeec4e52285f2d7ce52e254d4ea75bdd6d65e195c4568ea5ad37349946b36b","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_c8a3c1c6b661417d8665ef73","byteSha256":"a5a0891ef6639c0cc0f1a8a8f796756b778113e901f0bd71529542448ed72ceb","stateRoot":"sha256-c5d0e8594f716d1fd2b56464b43b0afabfa4e45f6f94deef7193abe2cf8a6e01","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-0a829b661fff75a74e7b99d7cfab5f183c6b03da512c5c11c8ae4494b1673086","pack":{"byteSha256":"a5a0891ef6639c0cc0f1a8a8f796756b778113e901f0bd71529542448ed72ceb","stateRoot":"sha256-c5d0e8594f716d1fd2b56464b43b0afabfa4e45f6f94deef7193abe2cf8a6e01"}}},"bracket":{"query":"one-way crossing","objectId":"sha256-4ebc536c6bbd5e859e2b35140fd3a3b768bfcf699d968a3b40b79e9cadd26015","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_66e9a8ca2c144dce9b9bbd7e","byteSha256":"a5a0891ef6639c0cc0f1a8a8f796756b778113e901f0bd71529542448ed72ceb","stateRoot":"sha256-c5d0e8594f716d1fd2b56464b43b0afabfa4e45f6f94deef7193abe2cf8a6e01","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-fde2871fd8beb27135aab3d5107915e5d23d5b1d1040706d324f1393a431f8b9","pack":{"byteSha256":"a5a0891ef6639c0cc0f1a8a8f796756b778113e901f0bd71529542448ed72ceb","stateRoot":"sha256-c5d0e8594f716d1fd2b56464b43b0afabfa4e45f6f94deef7193abe2cf8a6e01"}}},"calibration":{"query":"independent bounded errors","objectId":"sha256-11c65c195eeb4eed332fcdd4790fa5ba1b0b3deb41187d6cc2fa1d8b404f7820","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_975c97177f63485785996edd","byteSha256":"a5a0891ef6639c0cc0f1a8a8f796756b778113e901f0bd71529542448ed72ceb","stateRoot":"sha256-c5d0e8594f716d1fd2b56464b43b0afabfa4e45f6f94deef7193abe2cf8a6e01","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-cb20e20a4642f62d5d50a130382f0928cc01df3547c05d5a6deedfb086ec1e27","pack":{"byteSha256":"a5a0891ef6639c0cc0f1a8a8f796756b778113e901f0bd71529542448ed72ceb","stateRoot":"sha256-c5d0e8594f716d1fd2b56464b43b0afabfa4e45f6f94deef7193abe2cf8a6e01"}}},"timebase":{"query":"presentation timestamps","objectId":"sha256-d062de582290f473d2d9e68be77c60e1c3cf07a814950c9cfdc81a1bbe706cdc","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_48fc241c947c454baa6c3033","byteSha256":"a5a0891ef6639c0cc0f1a8a8f796756b778113e901f0bd71529542448ed72ceb","stateRoot":"sha256-c5d0e8594f716d1fd2b56464b43b0afabfa4e45f6f94deef7193abe2cf8a6e01","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-d5e86494f9c805f8300f76cba4adef1acba9fc97877375b35b973dc1c368d766","pack":{"byteSha256":"a5a0891ef6639c0cc0f1a8a8f796756b778113e901f0bd71529542448ed72ceb","stateRoot":"sha256-c5d0e8594f716d1fd2b56464b43b0afabfa4e45f6f94deef7193abe2cf8a6e01"}}},"admission":{"query":"admission before ranking","objectId":"sha256-28251737ec087c8571e7dd498c3ed58f3547ba0468b0b6b97ac00be439ed7a52","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_3a85508df646463eb7570f66","byteSha256":"a5a0891ef6639c0cc0f1a8a8f796756b778113e901f0bd71529542448ed72ceb","stateRoot":"sha256-c5d0e8594f716d1fd2b56464b43b0afabfa4e45f6f94deef7193abe2cf8a6e01","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-34e9495250852f4c07644c07b49adb50965428f05a5afddeaa8e6c207c4b53f2","pack":{"byteSha256":"a5a0891ef6639c0cc0f1a8a8f796756b778113e901f0bd71529542448ed72ceb","stateRoot":"sha256-c5d0e8594f716d1fd2b56464b43b0afabfa4e45f6f94deef7193abe2cf8a6e01"}}}};
+const el=id=>document.getElementById(id);
+const cases=el('case'), range=el('error');
+for(const [i,x] of examples.entries())cases.add(new Option(String(i+1).padStart(2,'0')+'  /  '+x.name,String(i)));
+const dec=v=>{let [a,b='1']=v.split('/');return Number(a)/Number(b)};
+const trim=v=>String(Math.round(v*1000)/1000);
+let shared=true;
+function graph(out,doc){
+ const svg=el('chart'),small=svg.getBoundingClientRect().width<490;
+ const W=small?420:700,start=44,end=W-20;
+ svg.setAttribute('viewBox','0 0 '+W+' 253');
+ const t=(x,y,txt,col='#526278',size=13,anchor='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+size+'" text-anchor="'+anchor+'" font-family="ui-monospace,monospace">'+txt+'</text>';
+ if(out.result==='INVALID'){
+  svg.innerHTML=t(W/2,102,'A     0    →    1    →    0','#b14c1f',22)+t(W/2,143,'Label reversal at tick 20','#182a42',17)+t(W/2,173,'No valid crossing window');
+  el('intervals').textContent='';el('caption').textContent='A single forward crossing cannot produce this sequence of labels.';return;
+ }
+ const clean=structuredClone(doc);for(const c of Object.values(clean.clocks))c.errorUs='0';
+ const nominal=judge(clean),windows=[out.A.map(dec),out.B.map(dec)],fixed=[nominal.A.map(dec),nominal.B.map(dec)];
+ const scale=Math.max(...windows.flat())>1000?1000:1, unit=scale===1000?'ms':'µs';
+ const max=Math.max(...windows.flat()),min=Math.min(0,...windows.flat());
+ const step=scale===1000?4000:(max>40?20:5),left=Math.floor(min/step)*step,right=Math.ceil(max/step)*step;
+ const at=x=>start+(end-start)*(x-left)/(right-left);
+ let g='';
+ for(let v=left;v<=right;v+=step){
+  let x=at(v);g+='<path d="M'+x+' 29V204" stroke="#e0e6e9" stroke-dasharray="3 5"/>'+t(x,225,trim(v/scale));
+ }
+ g+='<path d="M'+start+' 204H'+end+'" stroke="#a9b5be"/>'+t(end,245,unit,'#526278',13,'end');
+ const l=Math.max(windows[0][0],windows[1][0]),h=Math.min(windows[0][1],windows[1][1]);
+ if(h>l)g+='<rect x="'+at(l)+'" y="29" width="'+Math.max(.9,at(h)-at(l))+'" height="167" fill="#654ca8" opacity=".095"/>'+t(Math.max(start+29,Math.min(end-30,at((l+h)/2))),19,'Overlap','#654ca8',13);
+ else if(h===l)g+='<path d="M'+at(l)+' 31V194" stroke="#58687b" stroke-dasharray="4 3"/>'+t(at(l),19,'Touch','#4d5c6d',13);
+ const labels=[];
+ windows.forEach(([lo,hi],i)=>{
+  const y=69+86*i,c=i?'#b14c1f':'#066f79',id=i?'B':'A',a=at(lo),b=at(hi),p=at(fixed[i][0]),q=at(fixed[i][1]);
+  g+=t(15,y+6,id,c,21)+'<rect x="'+a+'" y="'+(y-16)+'" width="'+(b-a)+'" height="32" fill="'+c+'" fill-opacity=".14" rx="2"/>';
+  g+='<path d="M'+p+' '+y+'H'+q+'" stroke="'+c+'" stroke-width="5"/>';
+  for(const [x,fill] of [[p,'#fff'],[q,c]])g+='<circle cx="'+x+'" cy="'+y+'" r="6.5" stroke="'+c+'" stroke-width="3" fill="'+fill+'"/>';
+  if(a<p||b>q)g+='<path stroke="'+c+'" fill="none" d="M'+a+' '+(y-17)+'v34 M'+b+' '+(y-17)+'v34"/>';
+  const name=v=>scale===1?v:trim(dec(v)/scale);
+  labels.push('<span class="'+id.toLowerCase()+'">'+id+' ∈ ('+out[id].map(name).join(', ')+'] '+unit+'</span>');
+ });
+ svg.innerHTML=g;el('intervals').innerHTML=labels.join('');
+ el('caption').textContent=out.scale==='common-shift-removed'?'The shared offset cancels in a comparison. Each left endpoint is excluded and each right endpoint is included.':'Solid bars show the sampled windows. Shading includes independent clock error. Endpoint values below the plot are exact.';
+}
+function update(){
+ const i=Number(cases.value),x=examples[i],doc=structuredClone(x.input),interactive=i<=3,err=range.value;
+ el('interactive').hidden=!interactive;el('fixed').hidden=interactive;
+ if(interactive){
+  const c={...Object.values(doc.clocks)[0],errorUs:err};
+  doc.clocks=shared?{one:c}:{east:c,west:{...c}};
+  doc.A.clock=shared?'one':'east';doc.B.clock=shared?'one':'west';
+  el('linked').setAttribute('aria-pressed',String(shared));el('separate').setAttribute('aria-pressed',String(!shared));
+  el('readout').value='±'+trim(Number(err)/1000)+' ms';
+  el('budget').textContent=shared?'One constant offset shifts both tracks together.':'Each clock can move separately within the selected bound.';
+ }else el('fixed').textContent=['Two rates, one reference time. Each offset is bounded by 1 µs.','Shared clock. The trace fails the label check before comparison.','Two rates, zero offset. Rounding to whole microseconds would change the answer.'][i-4];
+ const out=judge(doc),result=out.result;
+ el('answer').textContent=result;el('headline').textContent=({A_FIRST:'A crossed first',B_FIRST:'B crossed first',UNRESOLVED:'Order is uncertain',INVALID:'Reject this input'})[result];
+ el('answer').style.color=({A_FIRST:'#066f79',B_FIRST:'#b14c1f',INVALID:'#a12d18',UNRESOLVED:'#654ca8'})[result];
+ el('detail').textContent=result==='INVALID'?'The first track goes from 1 back to 0. Find an uninterrupted segment.':result==='UNRESOLVED'?'The windows overlap. Either order fits the observations, and a tie is possible.':result==='A_FIRST'?'A must cross by the last instant at which B is still short of the line.':'Even the latest possible B crossing is earlier than the earliest boundary for A.';
+ graph(out,doc);
+ const key=i===5?'admission':i>=4?'timebase':i===2||i===3?'bracket':shared?'offset':'calibration';
+ el('question').textContent=['Can the clocks be linked?','Can the clocks be linked?','Find the missing observation','Does first sight settle it?','Keep the original ticks','Check the segment','Keep fractional microseconds'][i];
+ el('advice').textContent=i<2?'The two examples use identical frame labels. Confirm that one recorder actually drove both tracks before choosing Shared. Matching time displays alone cannot establish this.':i===2?'Look for A at tick 16. In its absence, keep the wider window.':x.note;
+ const [title,body]=rules[key].split('\n\n');el('rule').textContent=title.slice(2);el('card').textContent=body;
+ el('query').textContent='knolo_search  /  “'+report[key].query+'”  /  top hit';
+ el('raw').textContent=JSON.stringify({input:doc,answer:out},null,2);el('output').textContent=JSON.stringify(report[key],null,2);
+}
+function reset(){const x=examples[Number(cases.value)].input;shared=x.A.clock===x.B.clock;range.value=Object.values(x.clocks)[0].errorUs;update()}
+cases.onchange=el('reset').onclick=reset;el('linked').onclick=()=>{shared=true;update()};el('separate').onclick=()=>{shared=false;update()};range.oninput=update;window.addEventListener('resize',update);reset();
+</script>
+</html>
